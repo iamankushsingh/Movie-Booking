@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegisterRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Movie Booking System</a> &gt; <a href="index.source.html" class="el_package">com.moviebooking.dto</a> &gt; <span class="el_source">RegisterRequest.java</span></div><h1>RegisterRequest.java</h1><pre class="source lang-java linenums">package com.moviebooking.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public class RegisterRequest {
+
+    @NotBlank(message = &quot;First name is mandatory&quot;)
+    @Size(min = 2, max = 50, message = &quot;First name must be between 2 and 50 characters&quot;)
+    private String firstName;
+
+    @NotBlank(message = &quot;Last name is mandatory&quot;)
+    @Size(min = 2, max = 50, message = &quot;Last name must be between 2 and 50 characters&quot;)
+    private String lastName;
+
+    @NotBlank(message = &quot;Email is mandatory&quot;)
+    @Email(message = &quot;Email should be valid&quot;)
+    private String email;
+
+    @NotBlank(message = &quot;Login ID is mandatory&quot;)
+    @Size(min = 4, max = 20, message = &quot;Login ID must be between 4 and 20 characters&quot;)
+    private String loginId;
+
+    @NotBlank(message = &quot;Password is mandatory&quot;)
+    @Size(min = 6, message = &quot;Password must be at least 6 characters&quot;)
+    private String password;
+
+    @NotBlank(message = &quot;Confirm password is mandatory&quot;)
+    private String confirmPassword;
+
+    @NotBlank(message = &quot;Contact number is mandatory&quot;)
+    @Pattern(regexp = &quot;^[0-9]{10}$&quot;, message = &quot;Contact number must be exactly 10 digits&quot;)
+    private String contactNumber;
+
+<span class="fc" id="L37">    public RegisterRequest() {</span>
+<span class="fc" id="L38">    }</span>
+
+<span class="fc" id="L40">    public RegisterRequest(String firstName, String lastName, String email, String loginId, String password, String confirmPassword, String contactNumber) {</span>
+<span class="fc" id="L41">        this.firstName = firstName;</span>
+<span class="fc" id="L42">        this.lastName = lastName;</span>
+<span class="fc" id="L43">        this.email = email;</span>
+<span class="fc" id="L44">        this.loginId = loginId;</span>
+<span class="fc" id="L45">        this.password = password;</span>
+<span class="fc" id="L46">        this.confirmPassword = confirmPassword;</span>
+<span class="fc" id="L47">        this.contactNumber = contactNumber;</span>
+<span class="fc" id="L48">    }</span>
+
+    public String getFirstName() {
+<span class="fc" id="L51">        return firstName;</span>
+    }
+
+    public void setFirstName(String firstName) {
+<span class="fc" id="L55">        this.firstName = firstName;</span>
+<span class="fc" id="L56">    }</span>
+
+    public String getLastName() {
+<span class="fc" id="L59">        return lastName;</span>
+    }
+
+    public void setLastName(String lastName) {
+<span class="fc" id="L63">        this.lastName = lastName;</span>
+<span class="fc" id="L64">    }</span>
+
+    public String getEmail() {
+<span class="fc" id="L67">        return email;</span>
+    }
+
+    public void setEmail(String email) {
+<span class="fc" id="L71">        this.email = email;</span>
+<span class="fc" id="L72">    }</span>
+
+    public String getLoginId() {
+<span class="fc" id="L75">        return loginId;</span>
+    }
+
+    public void setLoginId(String loginId) {
+<span class="fc" id="L79">        this.loginId = loginId;</span>
+<span class="fc" id="L80">    }</span>
+
+    public String getPassword() {
+<span class="fc" id="L83">        return password;</span>
+    }
+
+    public void setPassword(String password) {
+<span class="fc" id="L87">        this.password = password;</span>
+<span class="fc" id="L88">    }</span>
+
+    public String getConfirmPassword() {
+<span class="fc" id="L91">        return confirmPassword;</span>
+    }
+
+    public void setConfirmPassword(String confirmPassword) {
+<span class="fc" id="L95">        this.confirmPassword = confirmPassword;</span>
+<span class="fc" id="L96">    }</span>
+
+    public String getContactNumber() {
+<span class="fc" id="L99">        return contactNumber;</span>
+    }
+
+    public void setContactNumber(String contactNumber) {
+<span class="fc" id="L103">        this.contactNumber = contactNumber;</span>
+<span class="fc" id="L104">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

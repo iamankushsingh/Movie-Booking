@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MovieService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Movie Booking System</a> &gt; <a href="index.source.html" class="el_package">com.moviebooking.service</a> &gt; <span class="el_source">MovieService.java</span></div><h1>MovieService.java</h1><pre class="source lang-java linenums">package com.moviebooking.service;
+
+import com.moviebooking.entity.Movie;
+import com.moviebooking.repository.MovieRepository;
+import com.moviebooking.repository.TicketRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class MovieService {
+
+    private final MovieRepository movieRepository;
+    private final TicketRepository ticketRepository;
+
+<span class="fc" id="L18">    public MovieService(MovieRepository movieRepository, TicketRepository ticketRepository) {</span>
+<span class="fc" id="L19">        this.movieRepository = movieRepository;</span>
+<span class="fc" id="L20">        this.ticketRepository = ticketRepository;</span>
+<span class="fc" id="L21">    }</span>
+
+    public List&lt;Movie&gt; getAllMovies() {
+<span class="fc" id="L24">        return movieRepository.findAll();</span>
+    }
+
+    public List&lt;Movie&gt; searchMoviesByName(String movieName) {
+<span class="fc" id="L28">        return movieRepository.findByMovieNameContainingIgnoreCase(movieName);</span>
+    }
+
+    public Optional&lt;Movie&gt; getMovieByNameAndTheatre(String movieName, String theatreName) {
+<span class="fc" id="L32">        return movieRepository.findByMovieNameAndTheatreName(movieName, theatreName);</span>
+    }
+
+    @Transactional
+    public Movie updateTicketStatus(String movieName) {
+<span class="fc" id="L37">        Optional&lt;Movie&gt; movieOptional = movieRepository.findByMovieNameAndTheatreName(movieName, &quot;&quot;);</span>
+        
+<span class="pc bpc" id="L39" title="1 of 2 branches missed.">        if (movieOptional.isEmpty()) {</span>
+            // Try to find by movie name only (assuming unique movie names)
+<span class="nc" id="L41">            List&lt;Movie&gt; movies = movieRepository.findByMovieNameContainingIgnoreCase(movieName);</span>
+<span class="nc bnc" id="L42" title="All 2 branches missed.">            if (movies.isEmpty()) {</span>
+<span class="nc" id="L43">                throw new IllegalArgumentException(&quot;Movie not found: &quot; + movieName);</span>
+            }
+<span class="nc" id="L45">            movieOptional = Optional.of(movies.get(0));</span>
+        }
+
+<span class="fc" id="L48">        Movie movie = movieOptional.get();</span>
+        
+        // Calculate booked tickets for this movie
+<span class="fc" id="L51">        List&lt;com.moviebooking.entity.Ticket&gt; tickets = ticketRepository.findByMovieId(movie.getId());</span>
+<span class="fc" id="L52">        int totalBooked = tickets.stream()</span>
+<span class="fc" id="L53">                .mapToInt(com.moviebooking.entity.Ticket::getNumberOfTickets)</span>
+<span class="fc" id="L54">                .sum();</span>
+        
+<span class="fc" id="L56">        movie.setBookedTickets(totalBooked);</span>
+        
+        // Update ticket status
+<span class="fc" id="L59">        int availableTickets = movie.getTotalTickets() - totalBooked;</span>
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">        if (availableTickets &lt;= 0) {</span>
+<span class="nc" id="L61">            movie.setTicketStatus(&quot;SOLD OUT&quot;);</span>
+        } else {
+<span class="fc" id="L63">            movie.setTicketStatus(&quot;BOOK ASAP&quot;);</span>
+        }
+        
+<span class="fc" id="L66">        return movieRepository.save(movie);</span>
+    }
+
+    @Transactional
+    public void deleteMovie(String movieName, Long id) {
+        // Delete all tickets associated with this movie first
+<span class="fc" id="L72">        List&lt;com.moviebooking.entity.Ticket&gt; tickets = ticketRepository.findByMovieId(id);</span>
+<span class="fc" id="L73">        ticketRepository.deleteAll(tickets);</span>
+        
+        // Then delete the movie
+<span class="fc" id="L76">        movieRepository.deleteById(id);</span>
+<span class="fc" id="L77">    }</span>
+
+    public Movie getMovieById(Long id) {
+<span class="fc" id="L80">        return movieRepository.findById(id)</span>
+<span class="pc" id="L81">                .orElseThrow(() -&gt; new IllegalArgumentException(&quot;Movie not found with id: &quot; + id));</span>
+    }
+
+    @Transactional
+    public Movie addMovie(Movie movie) {
+<span class="pc bpc" id="L86" title="2 of 4 branches missed.">        if (movie.getTotalTickets() == null || movie.getTotalTickets() &lt;= 0) {</span>
+<span class="nc" id="L87">            throw new IllegalArgumentException(&quot;Total tickets must be greater than 0&quot;);</span>
+        }
+<span class="pc bpc" id="L89" title="1 of 4 branches missed.">        if (movie.getMovieName() == null || movie.getMovieName().trim().isEmpty()) {</span>
+<span class="fc" id="L90">            throw new IllegalArgumentException(&quot;Movie name is required&quot;);</span>
+        }
+<span class="pc bpc" id="L92" title="2 of 4 branches missed.">        if (movie.getTheatreName() == null || movie.getTheatreName().trim().isEmpty()) {</span>
+<span class="nc" id="L93">            throw new IllegalArgumentException(&quot;Theatre name is required&quot;);</span>
+        }
+        
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">        if (movie.getTicketStatus() == null) {</span>
+<span class="nc" id="L97">            movie.setTicketStatus(&quot;BOOK ASAP&quot;);</span>
+        }
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">        if (movie.getBookedTickets() == null) {</span>
+<span class="nc" id="L100">            movie.setBookedTickets(0);</span>
+        }
+        
+<span class="fc" id="L103">        return movieRepository.save(movie);</span>
+    }
+
+    @Transactional
+    public Movie updateMovie(Long id, Movie movieDetails) {
+<span class="fc" id="L108">        Movie movie = movieRepository.findById(id)</span>
+<span class="fc" id="L109">                .orElseThrow(() -&gt; new IllegalArgumentException(&quot;Movie not found with id: &quot; + id));</span>
+        
+<span class="pc bpc" id="L111" title="2 of 4 branches missed.">        if (movieDetails.getMovieName() != null &amp;&amp; !movieDetails.getMovieName().trim().isEmpty()) {</span>
+<span class="fc" id="L112">            movie.setMovieName(movieDetails.getMovieName());</span>
+        }
+        
+<span class="pc bpc" id="L115" title="1 of 4 branches missed.">        if (movieDetails.getTheatreName() != null &amp;&amp; !movieDetails.getTheatreName().trim().isEmpty()) {</span>
+<span class="fc" id="L116">            movie.setTheatreName(movieDetails.getTheatreName());</span>
+        }
+        
+<span class="pc bpc" id="L119" title="2 of 4 branches missed.">        if (movieDetails.getTotalTickets() != null &amp;&amp; movieDetails.getTotalTickets() &gt; 0) {</span>
+<span class="fc" id="L120">            movie.setTotalTickets(movieDetails.getTotalTickets());</span>
+        }
+        
+<span class="pc bpc" id="L123" title="2 of 4 branches missed.">        if (movieDetails.getTicketStatus() != null &amp;&amp; !movieDetails.getTicketStatus().trim().isEmpty()) {</span>
+<span class="fc" id="L124">            movie.setTicketStatus(movieDetails.getTicketStatus());</span>
+        }
+        
+<span class="fc" id="L127">        return movieRepository.save(movie);</span>
+    }
+
+    public List&lt;com.moviebooking.entity.Ticket&gt; getAllTickets() {
+<span class="fc" id="L131">        return ticketRepository.findAll();</span>
+    }
+
+    public List&lt;com.moviebooking.entity.Ticket&gt; getTicketsByMovie(Long movieId) {
+<span class="fc" id="L135">        return ticketRepository.findByMovieId(movieId);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Movie Booking System</a> &gt; <a href="index.source.html" class="el_package">com.moviebooking.service</a> &gt; <span class="el_source">UserService.java</span></div><h1>UserService.java</h1><pre class="source lang-java linenums">package com.moviebooking.service;
+
+import com.moviebooking.dto.LoginRequest;
+import com.moviebooking.dto.RegisterRequest;
+import com.moviebooking.entity.User;
+import com.moviebooking.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
+
+@Service
+public class UserService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+<span class="fc" id="L19">    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {</span>
+<span class="fc" id="L20">        this.userRepository = userRepository;</span>
+<span class="fc" id="L21">        this.passwordEncoder = passwordEncoder;</span>
+<span class="fc" id="L22">    }</span>
+
+    @Transactional
+    public User register(RegisterRequest request) {
+        // Validate password match
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (!request.getPassword().equals(request.getConfirmPassword())) {</span>
+<span class="fc" id="L28">            throw new IllegalArgumentException(&quot;Password and Confirm Password must be the same&quot;);</span>
+        }
+
+        // Check if loginId already exists
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if (userRepository.existsByLoginId(request.getLoginId())) {</span>
+<span class="fc" id="L33">            throw new IllegalArgumentException(&quot;Login ID already exists&quot;);</span>
+        }
+
+        // Check if email already exists
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        if (userRepository.existsByEmail(request.getEmail())) {</span>
+<span class="fc" id="L38">            throw new IllegalArgumentException(&quot;Email already exists&quot;);</span>
+        }
+
+<span class="fc" id="L41">        User user = new User();</span>
+<span class="fc" id="L42">        user.setFirstName(request.getFirstName());</span>
+<span class="fc" id="L43">        user.setLastName(request.getLastName());</span>
+<span class="fc" id="L44">        user.setEmail(request.getEmail());</span>
+<span class="fc" id="L45">        user.setLoginId(request.getLoginId());</span>
+<span class="fc" id="L46">        user.setPassword(passwordEncoder.encode(request.getPassword()));</span>
+<span class="fc" id="L47">        user.setContactNumber(request.getContactNumber());</span>
+
+<span class="fc" id="L49">        return userRepository.save(user);</span>
+    }
+
+    public User login(LoginRequest request) {
+<span class="fc" id="L53">        Optional&lt;User&gt; userOptional = userRepository.findByLoginId(request.getLoginId());</span>
+        
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (userOptional.isEmpty()) {</span>
+<span class="fc" id="L56">            throw new IllegalArgumentException(&quot;Invalid login credentials&quot;);</span>
+        }
+
+<span class="fc" id="L59">        User user = userOptional.get();</span>
+        
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {</span>
+<span class="fc" id="L62">            throw new IllegalArgumentException(&quot;Invalid login credentials&quot;);</span>
+        }
+
+<span class="fc" id="L65">        return user;</span>
+    }
+
+    public User forgotPassword(String loginId) {
+<span class="fc" id="L69">        Optional&lt;User&gt; userOptional = userRepository.findByLoginId(loginId);</span>
+        
+<span class="fc bfc" id="L71" title="All 2 branches covered.">        if (userOptional.isEmpty()) {</span>
+<span class="fc" id="L72">            throw new IllegalArgumentException(&quot;User not found with login ID: &quot; + loginId);</span>
+        }
+
+        // In production, send password reset email
+        // For now, just return the user
+<span class="fc" id="L77">        return userOptional.get();</span>
+    }
+
+    @Transactional
+    public User changePassword(Long userId, String currentPassword, String newPassword, String confirmPassword) {
+<span class="fc" id="L82">        User user = userRepository.findById(userId)</span>
+<span class="fc" id="L83">                .orElseThrow(() -&gt; new IllegalArgumentException(&quot;User not found&quot;));</span>
+
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        if (!passwordEncoder.matches(currentPassword, user.getPassword())) {</span>
+<span class="fc" id="L86">            throw new IllegalArgumentException(&quot;Current password is incorrect&quot;);</span>
+        }
+
+<span class="fc bfc" id="L89" title="All 2 branches covered.">        if (!newPassword.equals(confirmPassword)) {</span>
+<span class="fc" id="L90">            throw new IllegalArgumentException(&quot;New password and confirm password must match&quot;);</span>
+        }
+
+<span class="fc bfc" id="L93" title="All 2 branches covered.">        if (newPassword.length() &lt; 6) {</span>
+<span class="fc" id="L94">            throw new IllegalArgumentException(&quot;New password must be at least 6 characters&quot;);</span>
+        }
+
+<span class="fc" id="L97">        user.setPassword(passwordEncoder.encode(newPassword));</span>
+<span class="fc" id="L98">        return userRepository.save(user);</span>
+    }
+
+    public User getUserById(Long userId) {
+<span class="nc" id="L102">        return userRepository.findById(userId)</span>
+<span class="nc" id="L103">                .orElseThrow(() -&gt; new IllegalArgumentException(&quot;User not found&quot;));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

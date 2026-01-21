@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>User.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Movie Booking System</a> &gt; <a href="index.source.html" class="el_package">com.moviebooking.entity</a> &gt; <span class="el_source">User.java</span></div><h1>User.java</h1><pre class="source lang-java linenums">package com.moviebooking.entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+@Entity
+@Table(name = &quot;users&quot;, uniqueConstraints = {
+    @UniqueConstraint(columnNames = &quot;loginId&quot;),
+    @UniqueConstraint(columnNames = &quot;email&quot;)
+})
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = &quot;First name is mandatory&quot;)
+    @Size(min = 2, max = 50, message = &quot;First name must be between 2 and 50 characters&quot;)
+    @Column(name = &quot;first_name&quot;, nullable = false)
+    private String firstName;
+
+    @NotBlank(message = &quot;Last name is mandatory&quot;)
+    @Size(min = 2, max = 50, message = &quot;Last name must be between 2 and 50 characters&quot;)
+    @Column(name = &quot;last_name&quot;, nullable = false)
+    private String lastName;
+
+    @NotBlank(message = &quot;Email is mandatory&quot;)
+    @Email(message = &quot;Email should be valid&quot;)
+    @Column(name = &quot;email&quot;, nullable = false, unique = true)
+    private String email;
+
+    @NotBlank(message = &quot;Login ID is mandatory&quot;)
+    @Size(min = 4, max = 20, message = &quot;Login ID must be between 4 and 20 characters&quot;)
+    @Column(name = &quot;login_id&quot;, nullable = false, unique = true)
+    private String loginId;
+
+    @NotBlank(message = &quot;Password is mandatory&quot;)
+    @Size(min = 6, message = &quot;Password must be at least 6 characters&quot;)
+    @Column(name = &quot;password&quot;, nullable = false)
+    private String password;
+
+    @NotBlank(message = &quot;Contact number is mandatory&quot;)
+    @Pattern(regexp = &quot;^[0-9]{10}$&quot;, message = &quot;Contact number must be exactly 10 digits&quot;)
+    @Column(name = &quot;contact_number&quot;, nullable = false)
+    private String contactNumber;
+
+<span class="fc" id="L50">    @Column(name = &quot;role&quot;, nullable = false)</span>
+    private String role = &quot;USER&quot;; // Default role is USER, can be ADMIN
+
+<span class="fc" id="L53">    public User() {</span>
+<span class="fc" id="L54">    }</span>
+
+<span class="fc" id="L56">    public User(Long id, String firstName, String lastName, String email, String loginId, String password, String contactNumber, String role) {</span>
+<span class="fc" id="L57">        this.id = id;</span>
+<span class="fc" id="L58">        this.firstName = firstName;</span>
+<span class="fc" id="L59">        this.lastName = lastName;</span>
+<span class="fc" id="L60">        this.email = email;</span>
+<span class="fc" id="L61">        this.loginId = loginId;</span>
+<span class="fc" id="L62">        this.password = password;</span>
+<span class="fc" id="L63">        this.contactNumber = contactNumber;</span>
+<span class="fc" id="L64">        this.role = role;</span>
+<span class="fc" id="L65">    }</span>
+
+    public Long getId() {
+<span class="fc" id="L68">        return id;</span>
+    }
+
+    public void setId(Long id) {
+<span class="fc" id="L72">        this.id = id;</span>
+<span class="fc" id="L73">    }</span>
+
+    public String getFirstName() {
+<span class="fc" id="L76">        return firstName;</span>
+    }
+
+    public void setFirstName(String firstName) {
+<span class="fc" id="L80">        this.firstName = firstName;</span>
+<span class="fc" id="L81">    }</span>
+
+    public String getLastName() {
+<span class="fc" id="L84">        return lastName;</span>
+    }
+
+    public void setLastName(String lastName) {
+<span class="fc" id="L88">        this.lastName = lastName;</span>
+<span class="fc" id="L89">    }</span>
+
+    public String getEmail() {
+<span class="fc" id="L92">        return email;</span>
+    }
+
+    public void setEmail(String email) {
+<span class="fc" id="L96">        this.email = email;</span>
+<span class="fc" id="L97">    }</span>
+
+    public String getLoginId() {
+<span class="fc" id="L100">        return loginId;</span>
+    }
+
+    public void setLoginId(String loginId) {
+<span class="fc" id="L104">        this.loginId = loginId;</span>
+<span class="fc" id="L105">    }</span>
+
+    public String getPassword() {
+<span class="fc" id="L108">        return password;</span>
+    }
+
+    public void setPassword(String password) {
+<span class="fc" id="L112">        this.password = password;</span>
+<span class="fc" id="L113">    }</span>
+
+    public String getContactNumber() {
+<span class="fc" id="L116">        return contactNumber;</span>
+    }
+
+    public void setContactNumber(String contactNumber) {
+<span class="fc" id="L120">        this.contactNumber = contactNumber;</span>
+<span class="fc" id="L121">    }</span>
+
+    public String getRole() {
+<span class="fc" id="L124">        return role;</span>
+    }
+
+    public void setRole(String role) {
+<span class="fc" id="L128">        this.role = role;</span>
+<span class="fc" id="L129">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

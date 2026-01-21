@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Movie.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Movie Booking System</a> &gt; <a href="index.source.html" class="el_package">com.moviebooking.entity</a> &gt; <span class="el_source">Movie.java</span></div><h1>Movie.java</h1><pre class="source lang-java linenums">package com.moviebooking.entity;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;movies&quot;)
+public class Movie {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = &quot;Movie name is mandatory&quot;)
+    @Column(name = &quot;movie_name&quot;, nullable = false)
+    private String movieName;
+
+    @NotBlank(message = &quot;Theatre name is mandatory&quot;)
+    @Column(name = &quot;theatre_name&quot;, nullable = false)
+    private String theatreName;
+
+    @NotNull(message = &quot;Total tickets is mandatory&quot;)
+    @Positive(message = &quot;Total tickets must be positive&quot;)
+    @Column(name = &quot;total_tickets&quot;, nullable = false)
+    private Integer totalTickets;
+
+<span class="pc" id="L31">    @Column(name = &quot;ticket_status&quot;)</span>
+    private String ticketStatus = &quot;BOOK ASAP&quot;;
+
+<span class="pc" id="L34">    @Column(name = &quot;booked_tickets&quot;)</span>
+<span class="pc" id="L35">    private Integer bookedTickets = 0;</span>
+
+    @JsonIgnore
+    @OneToMany(mappedBy = &quot;movie&quot;, cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List&lt;Ticket&gt; tickets;
+
+<span class="fc" id="L41">    public Movie() {</span>
+<span class="fc" id="L42">    }</span>
+
+<span class="nc" id="L44">    public Movie(Long id, String movieName, String theatreName, Integer totalTickets, String ticketStatus, Integer bookedTickets) {</span>
+<span class="nc" id="L45">        this.id = id;</span>
+<span class="nc" id="L46">        this.movieName = movieName;</span>
+<span class="nc" id="L47">        this.theatreName = theatreName;</span>
+<span class="nc" id="L48">        this.totalTickets = totalTickets;</span>
+<span class="nc" id="L49">        this.ticketStatus = ticketStatus;</span>
+<span class="nc" id="L50">        this.bookedTickets = bookedTickets;</span>
+<span class="nc" id="L51">    }</span>
+
+    public Long getId() {
+<span class="fc" id="L54">        return id;</span>
+    }
+
+    public void setId(Long id) {
+<span class="fc" id="L58">        this.id = id;</span>
+<span class="fc" id="L59">    }</span>
+
+    public String getMovieName() {
+<span class="fc" id="L62">        return movieName;</span>
+    }
+
+    public void setMovieName(String movieName) {
+<span class="fc" id="L66">        this.movieName = movieName;</span>
+<span class="fc" id="L67">    }</span>
+
+    public String getTheatreName() {
+<span class="fc" id="L70">        return theatreName;</span>
+    }
+
+    public void setTheatreName(String theatreName) {
+<span class="fc" id="L74">        this.theatreName = theatreName;</span>
+<span class="fc" id="L75">    }</span>
+
+    public Integer getTotalTickets() {
+<span class="fc" id="L78">        return totalTickets;</span>
+    }
+
+    public void setTotalTickets(Integer totalTickets) {
+<span class="fc" id="L82">        this.totalTickets = totalTickets;</span>
+<span class="fc" id="L83">    }</span>
+
+    public String getTicketStatus() {
+<span class="fc" id="L86">        return ticketStatus;</span>
+    }
+
+    public void setTicketStatus(String ticketStatus) {
+<span class="fc" id="L90">        this.ticketStatus = ticketStatus;</span>
+<span class="fc" id="L91">    }</span>
+
+    public Integer getBookedTickets() {
+<span class="fc" id="L94">        return bookedTickets;</span>
+    }
+
+    public void setBookedTickets(Integer bookedTickets) {
+<span class="fc" id="L98">        this.bookedTickets = bookedTickets;</span>
+<span class="fc" id="L99">    }</span>
+
+    public List&lt;Ticket&gt; getTickets() {
+<span class="nc" id="L102">        return tickets;</span>
+    }
+
+    public void setTickets(List&lt;Ticket&gt; tickets) {
+<span class="nc" id="L106">        this.tickets = tickets;</span>
+<span class="nc" id="L107">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

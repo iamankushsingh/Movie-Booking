@@ -1,0 +1,19 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Movie Booking System,com.moviebooking.dto,BookTicketRequest,0,56,0,0,0,24,0,12,0,12
+Movie Booking System,com.moviebooking.dto,LoginRequest,0,26,0,0,0,12,0,6,0,6
+Movie Booking System,com.moviebooking.dto,RegisterRequest,0,76,0,0,0,32,0,16,0,16
+Movie Booking System,com.moviebooking.dto,ApiResponse,0,57,0,0,0,19,0,11,0,11
+Movie Booking System,com.moviebooking.dto,ChangePasswordRequest,0,36,0,0,0,16,0,8,0,8
+Movie Booking System,com.moviebooking.service,TicketService,13,216,3,13,2,44,3,13,0,8
+Movie Booking System,com.moviebooking.service,UserService,13,185,0,18,2,39,2,15,2,6
+Movie Booking System,com.moviebooking.service,MovieService,47,210,18,20,9,45,18,14,1,12
+Movie Booking System,com.moviebooking,MovieBookingApplication,21,0,0,0,8,0,3,0,3,0
+Movie Booking System,com.moviebooking.controller,MovieController,51,187,0,0,16,49,0,8,0,8
+Movie Booking System,com.moviebooking.controller,TicketController,31,132,0,0,8,34,1,5,1,5
+Movie Booking System,com.moviebooking.controller,UserController,72,182,0,0,20,47,1,6,1,6
+Movie Booking System,com.moviebooking.exception,GlobalExceptionHandler,13,36,0,0,4,9,1,4,1,4
+Movie Booking System,com.moviebooking.config,CorsConfig,33,0,0,0,9,0,2,0,2,0
+Movie Booking System,com.moviebooking.config,SecurityConfig,66,0,0,0,12,0,7,0,7,0
+Movie Booking System,com.moviebooking.entity,User,0,92,0,0,0,37,0,18,0,18
+Movie Booking System,com.moviebooking.entity,Ticket,18,38,0,0,7,17,1,11,1,11
+Movie Booking System,com.moviebooking.entity,Movie,35,52,0,0,11,23,3,13,3,13

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Ticket.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Movie Booking System</a> &gt; <a href="index.source.html" class="el_package">com.moviebooking.entity</a> &gt; <span class="el_source">Ticket.java</span></div><h1>Ticket.java</h1><pre class="source lang-java linenums">package com.moviebooking.entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+@Entity
+@Table(name = &quot;tickets&quot;)
+public class Ticket {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotNull(message = &quot;Movie is mandatory&quot;)
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = &quot;movie_id&quot;, nullable = false)
+    private Movie movie;
+
+    @NotNull(message = &quot;Number of tickets is mandatory&quot;)
+    @Positive(message = &quot;Number of tickets must be positive&quot;)
+    @Column(name = &quot;number_of_tickets&quot;, nullable = false)
+    private Integer numberOfTickets;
+
+    @NotBlank(message = &quot;Seat numbers are mandatory&quot;)
+    @Column(name = &quot;seat_numbers&quot;, nullable = false, length = 500)
+    private String seatNumbers;
+
+    @Column(name = &quot;user_id&quot;)
+    private Long userId;
+
+<span class="fc" id="L33">    public Ticket() {</span>
+<span class="fc" id="L34">    }</span>
+
+<span class="nc" id="L36">    public Ticket(Long id, Movie movie, Integer numberOfTickets, String seatNumbers, Long userId) {</span>
+<span class="nc" id="L37">        this.id = id;</span>
+<span class="nc" id="L38">        this.movie = movie;</span>
+<span class="nc" id="L39">        this.numberOfTickets = numberOfTickets;</span>
+<span class="nc" id="L40">        this.seatNumbers = seatNumbers;</span>
+<span class="nc" id="L41">        this.userId = userId;</span>
+<span class="nc" id="L42">    }</span>
+
+    public Long getId() {
+<span class="fc" id="L45">        return id;</span>
+    }
+
+    public void setId(Long id) {
+<span class="fc" id="L49">        this.id = id;</span>
+<span class="fc" id="L50">    }</span>
+
+    public Movie getMovie() {
+<span class="fc" id="L53">        return movie;</span>
+    }
+
+    public void setMovie(Movie movie) {
+<span class="fc" id="L57">        this.movie = movie;</span>
+<span class="fc" id="L58">    }</span>
+
+    public Integer getNumberOfTickets() {
+<span class="fc" id="L61">        return numberOfTickets;</span>
+    }
+
+    public void setNumberOfTickets(Integer numberOfTickets) {
+<span class="fc" id="L65">        this.numberOfTickets = numberOfTickets;</span>
+<span class="fc" id="L66">    }</span>
+
+    public String getSeatNumbers() {
+<span class="fc" id="L69">        return seatNumbers;</span>
+    }
+
+    public void setSeatNumbers(String seatNumbers) {
+<span class="fc" id="L73">        this.seatNumbers = seatNumbers;</span>
+<span class="fc" id="L74">    }</span>
+
+    public Long getUserId() {
+<span class="fc" id="L77">        return userId;</span>
+    }
+
+    public void setUserId(Long userId) {
+<span class="fc" id="L81">        this.userId = userId;</span>
+<span class="fc" id="L82">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

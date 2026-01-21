@@ -1,0 +1,17 @@
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\controller\MovieControllerTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\dto\ApiResponseTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\exception\GlobalExceptionHandlerTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\repository\TicketRepositoryTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\repository\MovieRepositoryTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\service\TicketServiceTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\entity\EntityTests.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\repository\MovieRepositoryCustomTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\dto\BookTicketRequestTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\service\UserServiceTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\service\MovieServiceTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\controller\TicketControllerTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\config\SecurityConfigTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\controller\UserControllerTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\dto\RequestDtoTests.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\repository\UserRepositoryTest.java
+C:\Users\91703\OneDrive\Desktop\movie_booking_system\backend\src\test\java\com\moviebooking\config\CorsConfigTest.java

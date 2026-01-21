@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookTicketRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Movie Booking System</a> &gt; <a href="index.source.html" class="el_package">com.moviebooking.dto</a> &gt; <span class="el_source">BookTicketRequest.java</span></div><h1>BookTicketRequest.java</h1><pre class="source lang-java linenums">package com.moviebooking.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+public class BookTicketRequest {
+
+    @NotBlank(message = &quot;Movie name is mandatory&quot;)
+    private String movieName;
+
+    @NotBlank(message = &quot;Theatre name is mandatory&quot;)
+    private String theatreName;
+
+    @NotNull(message = &quot;Number of tickets is mandatory&quot;)
+    @Positive(message = &quot;Number of tickets must be positive&quot;)
+    private Integer numberOfTickets;
+
+    @NotBlank(message = &quot;Seat numbers are mandatory&quot;)
+    private String seatNumbers;
+
+    private Long userId;
+
+<span class="fc" id="L24">    public BookTicketRequest() {</span>
+<span class="fc" id="L25">    }</span>
+
+<span class="fc" id="L27">    public BookTicketRequest(String movieName, String theatreName, Integer numberOfTickets, String seatNumbers, Long userId) {</span>
+<span class="fc" id="L28">        this.movieName = movieName;</span>
+<span class="fc" id="L29">        this.theatreName = theatreName;</span>
+<span class="fc" id="L30">        this.numberOfTickets = numberOfTickets;</span>
+<span class="fc" id="L31">        this.seatNumbers = seatNumbers;</span>
+<span class="fc" id="L32">        this.userId = userId;</span>
+<span class="fc" id="L33">    }</span>
+
+    public String getMovieName() {
+<span class="fc" id="L36">        return movieName;</span>
+    }
+
+    public void setMovieName(String movieName) {
+<span class="fc" id="L40">        this.movieName = movieName;</span>
+<span class="fc" id="L41">    }</span>
+
+    public String getTheatreName() {
+<span class="fc" id="L44">        return theatreName;</span>
+    }
+
+    public void setTheatreName(String theatreName) {
+<span class="fc" id="L48">        this.theatreName = theatreName;</span>
+<span class="fc" id="L49">    }</span>
+
+    public Integer getNumberOfTickets() {
+<span class="fc" id="L52">        return numberOfTickets;</span>
+    }
+
+    public void setNumberOfTickets(Integer numberOfTickets) {
+<span class="fc" id="L56">        this.numberOfTickets = numberOfTickets;</span>
+<span class="fc" id="L57">    }</span>
+
+    public String getSeatNumbers() {
+<span class="fc" id="L60">        return seatNumbers;</span>
+    }
+
+    public void setSeatNumbers(String seatNumbers) {
+<span class="fc" id="L64">        this.seatNumbers = seatNumbers;</span>
+<span class="fc" id="L65">    }</span>
+
+    public Long getUserId() {
+<span class="fc" id="L68">        return userId;</span>
+    }
+
+    public void setUserId(Long userId) {
+<span class="fc" id="L72">        this.userId = userId;</span>
+<span class="fc" id="L73">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
