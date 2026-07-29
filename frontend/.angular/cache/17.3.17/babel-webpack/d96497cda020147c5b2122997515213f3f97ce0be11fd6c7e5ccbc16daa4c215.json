@@ -1,0 +1,1 @@
+{"ast":null,"code":"// Centralized config for API endpoints\nexport const API_BASE = 'https://movie-booking-f3tc.onrender.com/api/v1.0/moviebooking';","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

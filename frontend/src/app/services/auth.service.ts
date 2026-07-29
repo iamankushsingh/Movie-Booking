@@ -3,12 +3,13 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { ApiResponse } from '../models/api-response.model';
 import { User, RegisterRequest, LoginRequest } from '../models/user.model';
+import { API_BASE } from '../config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:8082/api/v1.0/moviebooking';
+  private apiUrl = API_BASE;
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
 

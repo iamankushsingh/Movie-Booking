@@ -3,12 +3,13 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ApiResponse } from '../models/api-response.model';
 import { Movie } from '../models/movie.model';
+import { API_BASE } from '../config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MovieService {
-  private apiUrl = 'http://localhost:8082/api/v1.0/moviebooking';
+  private apiUrl = API_BASE;
 
   constructor(private http: HttpClient) { }
 
