@@ -1,0 +1,14 @@
+target
+**/target
+.mvn
+.idea
+.classpath
+.project
+.settings
+node_modules
+frontend/node_modules
+.git
+.gitignore
+vscode
+*.log
+*.tmp
